@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forensic Glass Identification</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL */
+.sidebar {
+    width: 280px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 6px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: linear-gradient(45deg, #6366f1, #a855f7);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+/* RIGHT PANEL */
+.main {
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TITLE */
+.title {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+/* RESULT */
+.result {
+    background: rgba(255,255,255,0.08);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* GRAPHS */
+.graphs {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+}
+
+.graph-box {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.graph-box img {
+    width: 100%;
+    height: 90%;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+<div class="sidebar">
+    <h3>Input Values</h3>
+
+    <form method="POST">
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="RI" placeholder="Refractive Index"
+            value="{{ request.form.RI }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Na" placeholder="Sodium"
+            value="{{ request.form.Na }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Mg" placeholder="Magnesium"
+            value="{{ request.form.Mg }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Al" placeholder="Aluminum"
+            value="{{ request.form.Al }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Si" placeholder="Silicon"
+            value="{{ request.form.Si }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="K" placeholder="Potassium"
+            value="{{ request.form.K }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Ca" placeholder="Calcium"
+            value="{{ request.form.Ca }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Ba" placeholder="Barium"
+            value="{{ request.form.Ba }}">
+        </div>
+
+        <div class="input-group">
+            <input type="number" step="0.1" name="Fe" placeholder="Iron"
+            value="{{ request.form.Fe }}">
+        </div>
+
+        <button type="submit">Identify Glass</button>
+    </form>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="main">
+
+    <div class="title">Forensic Glass Identification</div>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Identified Glass Type</h2>
+        <h3>{{ prediction }}</h3>
+    </div>
+
+    <div class="graphs">
+
+        <div class="graph-box">
+            <h4>Composition</h4>
+            <img src="data:image/png;base64,{{ graph }}">
+        </div>
+
+        <div class="graph-box">
+            <h4>Correlation</h4>
+            <img src="data:image/png;base64,{{ heatmap }}">
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
