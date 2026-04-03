@@ -142,12 +142,6 @@ After input, the system provides:
 
 ---
 
-# 📸 Application Preview
-
-(Add your UI screenshot here)
-
----
-
 # 🧪 Example Prediction Flow
 
 1. Enter chemical values
